@@ -5,7 +5,7 @@ API Node.js + TypeScript + Express. Dữ liệu nằm trong bộ nhớ.
 ## Lệnh
 - Cài đặt: `npm ci`
 - Test: `npm test` · Một file: `npm test -- tests/<file>.test.ts`
-- Trước khi báo xong: `npm test && npm run lint && npm run typecheck` phải pass
+- Trước khi báo xong: `npm run verify` phải pass
 
 ## Tài liệu nghiệp vụ (đọc trước khi làm bất kỳ mốc nào)
 - `docs/spec.md`: API của từng mốc (đường dẫn, request, response, mã lỗi)

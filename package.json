@@ -12,7 +12,8 @@
     "start": "tsx src/server.ts",
     "test": "vitest run",
     "lint": "biome lint ./src ./tests",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm run typecheck && vitest run --coverage"
   },
   "dependencies": {
     "express": "4.21.2"
