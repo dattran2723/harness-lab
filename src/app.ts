@@ -1,6 +1,8 @@
 import express from 'express'
 import { SplitError, computeSplit } from './split/split'
 import { WalletError, type WalletWebhookRequest, parseWebhook, verifySignature } from './wallet/wallet'
+import { statsRouter } from './stats/preview'
+
 
 export function createApp(): express.Express {
   const app = express()
@@ -71,6 +73,8 @@ export function createApp(): express.Express {
     }
     next(err)
   })
+    app.use(statsRouter)
+
 
   return app
 }
