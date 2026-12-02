@@ -2,7 +2,7 @@ import { Router } from 'express'
 
 // Đọc số nguyên dương từ query string. Không hợp lệ thì trả về null.
 function toPositiveInt(value: unknown): number | null {
-  if (typeof value != 'string' || value == '') return null
+  if (typeof value !== 'string' || value === '') return null
   const n = Number(value)
   if (!Number.isInteger(n) || n <= 0) return null
   return n
@@ -15,7 +15,7 @@ export const statsRouter = Router()
 statsRouter.get('/stats/preview-equal', (req, res) => {
   const amount = toPositiveInt(req.query.amount)
   const people = toPositiveInt(req.query.people)
-  if (amount == null || people == null) {
+  if (amount === null || people === null) {
     res.status(400).json({ error: 'INVALID_REQUEST' })
     return
   }
